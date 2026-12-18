@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>SOKHI — Meet the world</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>SOKHI</span></a>
+    <div class="top-right"><span class="online-dot"></span><span>Worldwide community</span><button id="logoutBtn" class="ghost hidden">Sign out</button></div>
+  </header>
+
+  <main>
+    <section id="authScreen" class="auth-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR WORLD. ONE CALL AWAY.</div>
+        <h1>Real people.<br><span>Real connections.</span></h1>
+        <p>Meet someone new, share a moment, and make the world feel a little smaller.</p>
+        <div class="feature-row"><span>✦ Random video chat</span><span>♡ Private calls</span><span>◉ Worldwide</span></div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="panel-icon">✦</div><h2>Welcome to SOKHI</h2><p class="muted">Sign in with your mobile number to get started.</p>
+        <label for="phone">Mobile number</label>
+        <div class="phone-line"><span class="plus">+</span><input id="phone" type="tel" placeholder="Country code + number" autocomplete="tel"></div>
+        <div id="recaptcha-container"></div>
+        <button id="sendOtp" class="primary full">Send verification code <span>→</span></button>
+        <div id="otpArea" class="hidden"><label for="otp">Verification code</label><input id="otp" inputmode="numeric" placeholder="Enter 6-digit code"><button id="verifyOtp" class="primary full">Verify & continue</button></div>
+        <p id="authMessage" class="message" aria-live="polite">By continuing, you agree to use SOKHI respectfully.</p>
+      </div>
+    </section>
+
+    <section id="appScreen" class="app-layout hidden">
+      <div class="welcome"><div><div class="eyebrow">WELCOME TO SOKHI</div><h1>Who will you meet today?</h1><p class="muted">Choose how you'd like to connect.</p></div><div class="user-chip"><span class="avatar">☺</span><span id="userLabel">Member</span></div></div>
+      <div class="mode-grid">
+        <article class="mode-card random-card"><div class="mode-art random-art"><span>✦</span><i>◌</i><b>✧</b></div><div class="mode-content"><span class="tag">MEET SOMEONE NEW</span><h2>Random video chat</h2><p>Get matched with someone from the SOKHI community around the world.</p><button id="randomBtn" class="primary">Start matching <span>→</span></button></div></article>
+        <article class="mode-card private-card"><div class="mode-art private-art"><span>♡</span><i>✧</i><b>◌</b></div><div class="mode-content"><span class="tag">JUST THE TWO OF YOU</span><h2>Private video call</h2><p>Create a private room or enter a room code shared with you.</p><div class="private-actions"><button id="createRoom" class="primary">Create room</button><div class="join-line"><input id="roomCode" placeholder="Enter room code"><button id="joinRoom" class="secondary">Join</button></div></div></div></article>
+      </div>
+      <p id="appMessage" class="message center" aria-live="polite"></p>
+    </section>
+
+    <section id="callScreen" class="call-layout hidden">
+      <div class="call-head"><div><div class="eyebrow">SOKHI LIVE</div><h2 id="callTitle">Connecting…</h2></div><span id="callStatus" class="status-pill">Preparing call</span></div>
+      <div class="video-stage">
+        <div class="video-box remote-box"><video id="remoteVideo" autoplay playsinline></video><div id="remotePlaceholder" class="video-placeholder"><span>✦</span><b>Waiting for your connection</b><small>Your match will appear here</small></div><span class="video-label">SOKHI FRIEND</span></div>
+        <div class="video-box local-box"><video id="localVideo" autoplay muted playsinline></video><span class="video-label">YOU</span></div>
+      </div>
+      <div class="call-controls"><button id="micBtn" class="control" title="Toggle microphone">🎙</button><button id="cameraBtn" class="control" title="Toggle camera">▣</button><button id="nextBtn" class="control next hidden" title="Next match">↻</button><button id="endBtn" class="control end" title="End call">✕</button></div>
+      <p id="callMessage" class="message center"></p>
+      <button id="backBtn" class="text-button">← Back to SOKHI</button>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> SOKHI · Be kind. Stay safe. <span>Never share financial or personal passwords.</span></footer>
+  <script type="module" src="app.js"></script>
+</body></html>
